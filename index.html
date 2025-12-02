@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REWARD MINT — Earn Rewards for App Installs</title>
+<meta name="description" content="Install apps, complete offers, and earn gift cards & rewards. Trusted reward platform by Reward Mint.">
+<link rel="icon" href="/assets/favicon.svg">
+<style>
+:root{--bg:#0b0b0b;--fg:#f6f6f6;--muted:#bdbdbd;--accent:#c9a24a;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+.container{max-width:980px;margin:48px auto;padding:32px}
+.header{display:flex;align-items:center;gap:16px}
+.logo{width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,#fff2d1,#d9c08a);display:flex;align-items:center;justify-content:center;color:#000;font-weight:700}
+h1{margin:8px 0;font-size:28px;letter-spacing:0.2px}
+.lead{color:var(--muted);margin-bottom:24px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.6)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.feature{padding:16px;border-radius:8px;background:rgba(255,255,255,0.02);min-height:110px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.btn{background:transparent;border:2px solid var(--accent);color:var(--accent);padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.btn.primary{background:var(--accent);color:#0b0b0b}
+.small{font-size:14px;color:var(--muted)}
+.footer{margin-top:26px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.footer a{color:var(--muted);text-decoration:none}
+.form-row{display:flex;gap:10px;align-items:center}
+input[type="email"]{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--fg);min-width:240px}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(201,162,74,0.12);color:var(--accent);font-weight:600}
+.offer-list{margin-top:18px;color:var(--muted);line-height:1.5}
+.contact{margin-top:18px}
+.legal-links a{margin-left:12px;color:var(--muted);text-decoration:none;font-size:13px}
+@media (max-width:560px){.header{flex-direction:row}.logo{width:56px;height:56px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="logo">RM</div>
+    <div>
+      <h1>REWARD MINT</h1>
+      <div class="lead">Earn gift cards and rewards by installing apps and completing simple tasks. Fast payouts. No spam.</div>
+    </div>
+    <div style="margin-left:auto;text-align:right">
+      <div class="badge">Premium</div>
+      <div class="small" style="margin-top:6px">Trusted rewards platform</div>
+    </div>
+  </header>
+
+  <main class="card" role="main">
+    <h2 style="margin-top:0">How it works — Install apps, earn rewards</h2>
+    <p class="small">Choose an app from the list, install it, open it and complete the required action. Rewards are credited after validation.</p>
+
+    <div class="cta-row">
+      <a class="btn primary" id="startBtn" href="#offers">Start Earning</a>
+      <a class="btn" href="#how-it-works">How it Works</a>
+      <form class="form-row" onsubmit="return subscribe(event)" style="margin-left:auto">
+        <input id="email" type="email" placeholder="Your email (optional)" aria-label="email">
+        <button class="btn" type="submit">Join Waitlist</button>
+      </form>
+    </div>
+
+    <div id="offers" class="offer-list">
+      <h3 style="margin-bottom:6px">Featured Offers</h3>
+      <ul>
+        <li>Install TopApps — Earn $2 per install</li>
+        <li>TryGame — Complete tutorial to get $3</li>
+        <li>PhotoPro — Open and register to get $1.5</li>
+      </ul>
+      <p class="small">Offers update regularly. Availability depends on your country and device.</p>
+    </div>
+
+    <div id="how-it-works" class="features" style="margin-top:18px">
+      <div class="feature">
+        <strong>1. Choose an offer</strong>
+        <div class="small">Pick an app from the list of verified offers.</div>
+      </div>
+      <div class="feature">
+        <strong>2. Install & follow steps</strong>
+        <div class="small">Install the app, open it, and complete the specified action.</div>
+      </div>
+      <div class="feature">
+        <strong>3. Get rewards</strong>
+        <div class="small">Rewards are reviewed and added to your account after validation.</div>
+      </div>
+      <div class="feature">
+        <strong>Support</strong>
+        <div class="small">Contact us at <a href="mailto: rmagencies108@gmail.com" style="color:var(--accent)">rmagencies108@gmail.com</a></div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <p class="small">Want custom campaigns or influencer partnerships? <a href="/contact.html" style="color:var(--accent)">Contact us</a>.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>© REWARD MINT — <span class="small">2025</span></div>
+    <div class="legal-links">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+function subscribe(e){
+  e.preventDefault();
+  var email = document.getElementById('email').value;
+  if(email){
+    // simple client-side acknowledgement (no server required)
+    alert('Thanks! We added ' + email + ' to the waitlist.');
+    document.getElementById('email').value = '';
+  } else {
+    alert('Thanks! You are on the waitlist.');
+  }
+  return false;
+}
+// smooth scroll for Start button
+document.getElementById('startBtn').addEventListener('click', function(e){
+  e.preventDefault();
+  document.getElementById('offers').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
